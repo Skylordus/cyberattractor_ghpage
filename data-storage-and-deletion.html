@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=device-width, initial-scale=1">
+  <title>Data Storage and Deletion - Cyber Attractor</title>
+  <style>
+    body {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+      color: #222;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    h1, h2 { line-height: 1.25; }
+    h1 { margin-bottom: 8px; }
+    h2 { margin-top: 32px; }
+    .updated { color: #666; }
+    .notice {
+      border-left: 4px solid #d39b00;
+      padding: 12px 16px;
+      background: #fff8dc;
+    }
+    ul { padding-left: 22px; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Data Storage and Deletion</h1>
+    <p class="updated">Cyber Attractor | Last updated: 29 December 2026</p>
+
+    <p>
+      This page explains which data the app can store and how users can request or
+      perform deletion. It describes the app's current implementation and should
+      be reviewed whenever SDK, analytics, or account features change.
+    </p>
+
+    <h2>Data stored by Cyber Attractor</h2>
+
+    <h3>Local game progress</h3>
+    <p>
+      The app stores gameplay progress and settings on the device using Unity
+      PlayerPrefs and CloudOnce. Depending on the feature, this can include game
+      state, earned or purchased virtual currency, skill and slot settings,
+      language and audio settings, tutorial completion, and other app settings.
+      CloudOnce also creates a local device identifier for persistent currency
+      synchronization.
+    </p>
+
+    <h3>Google Play Games saved-game data</h3>
+    <p>
+      If Google Play Games sign-in and cloud save are enabled, gameplay variables
+      are synchronized to the player's Google Play Games saved-game data. This
+      allows compatible progress to be restored or transferred when the player
+      uses the same Google Play Games account.
+    </p>
+
+    <h3>Google Play Games profile and activity</h3>
+    <p>
+      Google Play Games Services can process or store Google account/player
+      identifiers, display name, profile image, achievements, leaderboard scores,
+      and related game activity. Google, rather than this app, controls the
+      storage and deletion features available for that Google Play Games data.
+    </p>
+
+    <h3>Analytics events</h3>
+    <p>
+      The app source invokes Unity Analytics custom events for gameplay and
+      interface activity, including level starts and finishes, skill upgrades,
+      ad-removal purchase results, and ad display/close events. Event names and
+      values are determined by the app. The app's final build and Unity Analytics
+      configuration should be checked to confirm whether collection is enabled
+      and what data Unity receives.
+    </p>
+
+    <h2>Delete game progress button</h2>
+    <p>
+      The <strong>Delete game progress</strong> button is in the Options menu.
+      It uses CloudOnce's deletion/reset flow and then saves the replacement
+      game state.
+    </p>
+    <p>The button is intended to:</p>
+    <ul>
+      <li>Delete/reset CloudOnce local and Google Play Games saved-game variables.</li>
+      <li>Reset app gameplay variables and progress.</li>
+      <li>Reinitialize the app's new-game state.</li>
+      <li>Preserve the current <code>adsRemoved</code> purchase-status setting.</li>
+    </ul>
+
+    <div class="notice">
+      <strong>Important:</strong> This button does not delete Google Play Games
+      leaderboard scores, achievements, or the player's Google Play Games
+      profile. It also does not delete the player's Google account.
+    </div>
+
+    <h2>Deleting Google Play Games leaderboard scores or achievements</h2>
+    <p>
+      Cyber Attractor does not contain an API for deleting an individual
+      leaderboard score or achievement. CloudOnce and the Google Play Games
+      plugin used by this app provide no supported app-level score-deletion
+      operation.
+    </p>
+    <p>
+      A player who wants Google Play Games activity removed should use Google's
+      current Play Games or Google Account data-controls/deletion process.
+      Depending on Google's available controls, deletion may apply to the
+      Play Games profile or Play Games activity broadly and may affect scores,
+      achievements, or saved games in other games.
+    </p>
+    <p>
+      Google controls the exact menus and deletion scope. Use Google's current
+      official Play Games and Google Account help pages for the applicable
+      deletion instructions.
+    </p>
+
+    <h2>Deleting app-owned data</h2>
+    <p>
+      Users can use the in-game <strong>Delete game progress</strong> button to
+      delete/reset the app's saved gameplay variables. If the button is not
+      available or cannot complete deletion, or if the user needs a broader
+      privacy request, the user may contact:
+    </p>
+    <p>
+      <strong>[Add your support/privacy email or privacy-request URL]</strong>
+    </p>
+    <p>
+      A request should identify the app, the affected Google Play account if
+      relevant, and whether the request concerns app saved progress, analytics,
+      or Google Play Games activity. We will identify which data we can delete
+      directly and explain which remaining data must be deleted through Google.
+    </p>
+
+    <h2>Encryption in transit</h2>
+    <p>
+      The app's current source uses HTTPS for its connectivity check and requires
+      HTTPS for player profile-image downloads. The app's final Android bundle
+      should be reviewed for cleartext traffic settings and third-party SDK
+      network behavior. Google Play Services and other third-party SDKs remain
+      subject to their own implementations and policies.
+    </p>
+
+    <h2>Retention</h2>
+    <p>
+      Local app progress remains on the device until it is deleted by the user,
+      reset through the app, or removed by uninstalling the app/device reset.
+      CloudOnce/Google Play Games saved data remains in Google Play Games until
+      it is deleted through the app's deletion flow or a Google-supported
+      deletion process.
+    </p>
+
+    <h2>Questions</h2>
+    <p>
+      For questions about app-owned data, contact:
+      <strong>[Add your support/privacy email or privacy-request URL]</strong>
+    </p>
+  </main>
+</body>
+</html>
